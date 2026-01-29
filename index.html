@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELARI MISU Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ee;
+  --primary:#6f7f6a;
+  --dark:#3e3a35;
+  --light:#ffffff;
+}
+*{box-sizing:border-box; font-family:'Poppins',sans-serif;}
+body{margin:0; background:var(--bg); color:var(--dark);} 
+
+nav{
+  position:fixed; top:0; width:100%; background:rgba(255,255,255,0.9);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 20px; z-index:10; box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+nav h2{margin:0; color:var(--primary);} 
+nav a{margin-left:15px; text-decoration:none; color:var(--dark); font-weight:500;}
+nav a:hover{color:var(--primary);} 
+
+section{padding:80px 20px; min-height:100vh;}
+
+/* HOME */
+#home{
+  background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center;
+}
+.home-box{
+  background:rgba(255,255,255,0.85); padding:30px; border-radius:15px; max-width:600px; text-align:center;
+}
+.home-box h1{margin-top:0; font-size:42px; color:var(--primary);} 
+
+/* MENU */
+.menu-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;
+}
+.card{
+  background:var(--light); border-radius:15px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+.card-body{padding:15px;}
+.price{color:var(--primary); font-weight:600;}
+.desc{display:none; font-size:13px; margin-top:8px;}
+.card button{
+  margin-top:10px; padding:6px 10px; border:none; border-radius:8px; background:var(--primary); color:white; cursor:pointer;
+}
+
+/* CONTACT */
+.contact-box{
+  background:var(--light); padding:25px; border-radius:15px; max-width:500px; margin:auto; box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+.contact-btn{
+  display:inline-block; margin-top:15px; padding:10px 18px; background:var(--primary); color:white; text-decoration:none; border-radius:10px;
+}
+footer{text-align:center; padding:15px; font-size:13px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>ELARI MISU</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home">
+  <div class="home-box">
+    <h1>ELARI MISU</h1>
+    <p>Welcome to ELARI MISU, a cozy minimalist cafe where comfort meets flavor. We serve handcrafted iced coffees, delicious pasta, and sweet pastries like cakes and cupcakes. Perfect for relaxing, studying, or spending time with friends.</p>
+  </div>
+</section>
+
+<!-- MENU PAGE -->
+<section id="menu">
+  <h2>Our Menu</h2>
+
+  <h3>Iced Coffee</h3>
+  <div class="menu-grid">
+    <script>
+      const coffees = [
+        "Frosted Brew","Velvet Ice","Chilla Bean","Cool Drift Coffee","Mocha Mist","Arctic Sip",
+        "Creamy Current","Cold Canvas","Icebound Latte","Brew Breeze","Midnight Chill","Sugarcloud Coffee"
+      ];
+      document.write(coffees.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${100 + Math.floor(Math.random()*101)}</span>
+          <div class='desc'>A smooth and refreshing iced coffee blend, perfect for hot days.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+
+  <h3 style="margin-top:40px;">Pasta</h3>
+  <div class="menu-grid">
+    <script>
+      const pastas = ["Cheesy Twist","Creamy Alley Pasta","Golden Fork","Pasta Bella","Savory Swirls"];
+      document.write(pastas.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${120 + Math.floor(Math.random()*81)}</span>
+          <div class='desc'>Rich and satisfying pasta made with fresh ingredients.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+
+  <h3 style="margin-top:40px;">Pastries (Cakes & Cupcakes)</h3>
+  <div class="menu-grid">
+    <script>
+      const pastries = ["Sweet Crumb Co.","Velvet Batter","Sugar Nest","Cup & Crave","Cloud Nine Cakes"];
+      document.write(pastries.map(name=>`
+      <div class='card'>
+        <div class='card-body'>
+          <strong>${name}</strong><br>
+          <span class='price'>₱${110 + Math.floor(Math.random()*91)}</span>
+          <div class='desc'>Soft, sweet, and freshly baked treats to brighten your day.</div>
+          <button onclick='toggleDesc(this)'>View description</button>
+        </div>
+      </div>`).join(""));
+    </script>
+  </div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-box">
+    <p><strong>Email:</strong> iceemariano5@gmail.com</p>
+    <p><strong>Phone:</strong> 09541557751</p>
+    <p><strong>Address:</strong> Punduhan, Poblacion, Sablayan, Occidental Mindoro</p>
+
+    <a class="contact-btn" href="mailto:iceemariano5@gmail.com">Contact Us Now</a>
+  </div>
+</section>
+
+<footer>© 2026 ELARI MISU Cafe</footer>
+
+<script>
+function toggleDesc(btn){
+  const desc = btn.parentElement.querySelector('.desc');
+  desc.style.display = desc.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
